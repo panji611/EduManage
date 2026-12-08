@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - EduManage</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div>
+                <div class="brand-header">
+                    <div class="brand-logo">E</div>
+                    <div>
+                        <h2 style="font-size: 18px;">EduManage</h2>
+                        <p style="font-size: 11px; color: var(--text-muted);">Academic System</p>
+                    </div>
+                </div>
+                <div class="sidebar-menu">
+                    <div class="menu-label">MENU UTAMA</div>
+                    <a href="dashboard.html" class="nav-item active">📊 Dashboard</a>
+                    <a href="mahasiswa.html" class="nav-item">👨‍🎓 Data Mahasiswa</a>
+                    <a href="matakuliah.html" class="nav-item">📘 Mata Kuliah</a>
+                    <a href="nilai.html" class="nav-item">📝 Manajemen Nilai</a>
+                    <a href="anggota.html" class="nav-item">👥 Profil Anggota</a>
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <div style="font-size: 13px; font-weight: 600;">Administrator</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">Admin Akademik</div>
+                    </div>
+                </div>
+                <a href="index.html" style="font-size: 12px; color: var(--danger); text-decoration: none;">Keluar</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <div class="sub-label">UNIVERSITAS TELKOM</div>
+                    <div style="font-weight: 600; font-size: 15px;">Academic Management System</div>
+                </div>
+                <div class="status-badge">
+                    <span class="dot-online"></span> System Online
+                    <div class="avatar" style="margin-left: 8px;">AD</div>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <div class="page-header">
+                    <div>
+                        <div class="sub-label">RINGKASAN SISTEM</div>
+                        <h1 class="page-title">Dashboard Akademik</h1>
+                        <p class="page-desc">Pantau statistik data mahasiswa, mata kuliah, dan rekap nilai terpusat.</p>
+                    </div>
+                    <a href="anggota.html" class="btn btn-primary">Lihat Tim Pengembang</a>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Mahasiswa</h3>
+                        <div class="number" id="statMahasiswa">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Mata Kuliah</h3>
+                        <div class="number" id="statMatkul">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Data Nilai Tercatat</h3>
+                        <div class="number" id="statNilai">0</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 12px;">Tentang EduManage</h3>
+                    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6;">
+                        EduManage adalah aplikasi manajemen akademik berbasis cloud yang dirancang untuk mengintegrasikan data mahasiswa, mata kuliah, dan pengelolaan nilai dalam satu platform terpusat.
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

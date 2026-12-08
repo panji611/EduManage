@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Mahasiswa - EduManage</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div>
+                <div class="brand-header">
+                    <div class="brand-logo">E</div>
+                    <div>
+                        <h2 style="font-size: 18px;">EduManage</h2>
+                        <p style="font-size: 11px; color: var(--text-muted);">Academic System</p>
+                    </div>
+                </div>
+                <div class="sidebar-menu">
+                    <div class="menu-label">MENU UTAMA</div>
+                    <a href="dashboard.html" class="nav-item">📊 Dashboard</a>
+                    <a href="mahasiswa.html" class="nav-item active">👨‍🎓 Data Mahasiswa</a>
+                    <a href="matakuliah.html" class="nav-item">📘 Mata Kuliah</a>
+                    <a href="nilai.html" class="nav-item">📝 Manajemen Nilai</a>
+                    <a href="anggota.html" class="nav-item">👥 Profil Anggota</a>
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <div style="font-size: 13px; font-weight: 600;">Administrator</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">Admin Akademik</div>
+                    </div>
+                </div>
+                <a href="index.html" style="font-size: 12px; color: var(--danger); text-decoration: none;">Keluar</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <div class="sub-label">UNIVERSITAS TELKOM</div>
+                    <div style="font-weight: 600; font-size: 15px;">Academic Management System</div>
+                </div>
+                <div class="status-badge">
+                    <span class="dot-online"></span> System Online
+                    <div class="avatar" style="margin-left: 8px;">AD</div>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <div class="page-header">
+                    <div>
+                        <div class="sub-label">DATA MASTER</div>
+                        <h1 class="page-title">Data Mahasiswa</h1>
+                        <p class="page-desc">Kelola data mahasiswa aktif dan pencarian berdasarkan NIM atau Nama.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openModalMahasiswa()">+ Tambah Mahasiswa</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 style="font-size: 16px;">Daftar Mahasiswa</h3>
+                            <p style="font-size: 12px; color: var(--text-muted);">Informasi mahasiswa terdaftar</p>
+                        </div>
+                        <input type="text" id="searchMahasiswa" class="form-control" style="max-width: 280px;" placeholder="Cari NIM atau Nama..." onkeyup="renderMahasiswa()">
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>NIM</th>
+                                    <th>NAMA LENGKAP</th>
+                                    <th>PROGRAM STUDI</th>
+                                    <th>ANGKATAN</th>
+                                    <th>AKSI</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableMahasiswa"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Mahasiswa -->
+    <div id="modalMahasiswa" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalMhsTitle">Tambah Mahasiswa</h3>
+                <button class="close-btn" onclick="closeModal('modalMahasiswa')">&times;</button>
+            </div>
+            <form onsubmit="saveMahasiswa(event)">
+                <input type="hidden" id="editMhsIndex" value="-1">
+                <div class="form-group">
+                    <label>NIM</label>
+                    <input type="text" id="mhsNim" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="mhsNama" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Program Studi</label>
+                    <input type="text" id="mhsProdi" class="form-control" value="S1 Informatika" required>
+                </div>
+                <div class="form-group">
+                    <label>Angkatan</label>
+                    <input type="number" id="mhsAngkatan" class="form-control" value="2023" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Simpan Data</button>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
